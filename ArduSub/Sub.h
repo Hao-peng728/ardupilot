@@ -98,6 +98,11 @@
 #include <AP_Scripting/AP_Scripting.h>
 #endif
 
+#include <AP_Mins50/AP_Mins50_config.h>
+#if AP_MINS50_ENABLED
+#include <AP_Mins50/AP_Mins50.h>
+#endif
+
 class Sub : public AP_Vehicle {
 public:
     friend class GCS_MAVLINK_Sub;
@@ -137,6 +142,10 @@ private:
     RC_Channel *channel_lateral;
 
     AP_LeakDetector leak_detector;
+
+#if AP_MINS50_ENABLED
+    AP_Mins50 mins50;
+#endif
 
     struct {
         bool enabled;
