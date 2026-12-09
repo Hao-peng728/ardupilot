@@ -541,6 +541,13 @@ void NavEKF3_core::SelectMagFusion()
         if (yaw_source_reset && (yaw_source_last == AP_NavEKF_Source::SourceYaw::COMPASS ||
                                  yaw_source_last == AP_NavEKF_Source::SourceYaw::GPS_COMPASS_FALLBACK)) {
             magYawResetRequest = true;
+            // drop only the yaw gyro bias learned from external heading
+            stateStruct.gyro_bias.z = 0;
+            zeroStatesVarCov(12, 12);
+            Pmut[12][12] = sq(radians(0.5f * dtIMUavg));
+            for (uint8_t i = 0; i < INS_MAX_INSTANCES; i++) {
+                inactiveBias[i].gyro_bias.z = 0;
+            }
             yaw_source_reset = false;
         }
         controlMagYawReset();
